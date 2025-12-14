@@ -7,8 +7,10 @@
 // cores
 
 #define VERMELHO            cor(0.9, 0, 0)
+#define VERMELHO_CLARO      cor(1, 0, 0)
 #define VERMELHO_ESCURO     cor(0.6, 0, 0)
 #define VERDE               cor(0, 0.6, 0)
+#define VERDE_CLARO         cor(0, 1, 0)
 #define VERDE_ESCURO        cor(0, 0.4, 0)
 #define AZUL                cor(0, 0, 0.8)
 #define PRETO               cor(0, 0, 0)
@@ -35,6 +37,7 @@
 #define ARENA_Y_PADRAO (GLfloat) 0
 
 #define TIRO_VELOCIDADE (GLfloat) 2*JOGADOR_VEL_DIRECIONAL
+#define TIRO_TEMPO_LIMITE 10
 
 #define COLISAO_MARGEM (GLfloat) 0.01
 

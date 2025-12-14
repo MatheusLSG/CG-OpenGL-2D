@@ -16,9 +16,7 @@ trabalhocg: $(OBJECTS)
 
 $(OBJECTS): obj/%.o: src/%.cpp $(HEADERS)
 	$(CC) -c $(FLAGS) $< -o $@ 
-
-run: all
-	./trabalhocg
 		
 clean:
 	rm -rf obj
+	rm trabalhocg

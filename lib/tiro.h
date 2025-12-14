@@ -8,8 +8,7 @@
 #include "../lib/jogador.h"
 #include "../lib/transform.h"
 #include "../lib/obstaculo.h"
-
-#define TIRO_TEMPO_LIMITE 1
+#include "../lib/config.h"
 
 // momento confia
 class Jogador;

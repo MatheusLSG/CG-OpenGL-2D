@@ -34,6 +34,10 @@ GLfloat arena_y = 0;
 
 std::list<vec3> dados_obstaculos;
 
+// arena
+
+char *arquivo_arena;
+
 // teclas
 int teclas[512];
 
@@ -99,6 +103,14 @@ void renderiza_texto_centro(vec3 pos, cor cor_texto, char *texto);
 
 int main(int argc, char *argv[])
 {
+    if (argc < 2)
+    {
+        std::cerr << "erro: numero de argumento invalido!\n";
+        return 1;
+    }
+
+    arquivo_arena = argv[1];
+    
     // glut
     glutInit(&argc, argv);
     glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGB);
@@ -141,11 +153,12 @@ int main(int argc, char *argv[])
 
 
 // DECLARACAO DE FUNCOES ----------------------------------------------------------------------
-void inicializacao(void)
+void inicializacao()
 {
     glLoadIdentity();
     
     jogadores.clear();
+    obstaculos.clear();
 
     coleta_dados_arena();
 
@@ -188,7 +201,7 @@ void inicializacao(void)
                     arena_prop*(dado.e[2] - arena_y), 
                     1
                 ),
-                dado.e[0],
+                (ARENA_RAIO_PADRAO/arena_r)*dado.e[0],
                 PRETO
             )
         );
@@ -260,7 +273,7 @@ void renderiza_cena()
     vec3 texto_pos = vec3(-viewport_largura/2, viewport_altura/2 , 1); 
     renderiza_texto_direita(
                     texto_pos,
-                    BRANCO, 
+                    VERDE_CLARO, 
                     str
                 );
                 
@@ -268,7 +281,7 @@ void renderiza_cena()
     texto_pos = vec3(viewport_largura/2, viewport_altura/2 , 1);
     renderiza_texto_esquerda(
                     texto_pos,
-                    BRANCO,
+                    VERMELHO_CLARO,
                     str
                 );
     
@@ -375,7 +388,7 @@ void coleta_dados_arena() {
     XMLDocument doc;
     
     // Carrega xml da arena
-    if (doc.LoadFile("arena.svg") == XML_SUCCESS) {
+    if (doc.LoadFile(arquivo_arena) == XML_SUCCESS) {
         
         // Pega o elemento princpal (svg)
         XMLElement* svg = doc.FirstChildElement("svg");
@@ -431,7 +444,7 @@ void coleta_dados_arena() {
         }
         
     } else {
-        printf("Arquivo \"arena.svg\" nao encontrado.\n");
+        exit(printf("Arquivo \"%s\" nao encontrado.\n", arquivo_arena));
     }
 }
 
